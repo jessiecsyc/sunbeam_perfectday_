@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+   <head>
+       <title>VacationStar</title>
+       <link rel="icon" type="image/png" href="logo.png"> 
+       <link rel="stylesheet" href="vacationstar.css">
+       <link rel="preconnect" href="https://fonts.googleapis.com">
+       <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+       <link href="https://fonts.googleapis.com/css?family=Google Sans Flex:wght@400;600&display=swap" rel="stylesheet">
+   </head>
+   <body>
+    <!--nav bar-->
+        <nav class="nav-container">
+        <button class="nav-btn" data-target="home">Home</button>
+        <button class="nav-btn" data-target="hub">Plan</button>
+        <button class="nav-btn" data-target="itinerary">Itinerary</button>
+        <button class="nav-btn" data-target="settings">Settings</button> 
+    </nav>
+    <!--home page-->
+       <main class="content-container">
+        <section id="home" class="page active">
+            <h1 id="homeHeading" >VacationStar!</h1>
+            <p>Plan your perfect day!</p>
+            <img src="logo.png" alt="VacationStar Logo" class="logo">
+            <p>Hello!</p>
+            <input type="text" id="Name" placeholder="Your Name..">
+            <button class="submit-btn" id="submitName">Submit Name</button>
+            <button class="clear-btn" data-target="reset">Clear Name</button>
+        </section>
+    <!--hub page-->
+        <section id="hub" class="page hidden">
+            <h1 id="hubHeading">Your Vacation Hub</h1>
+            <p>Become a VacationStar!</p>
+            <div class="hubdiv">
+            <div class="hub-left">
+              <div class="calendar-container">
+                  <div class="calendar-header">
+                      <button id="prevMonth">&#10094;</button>
+
+                           <h2 id="monthYear"></h2>
+
+                       <button id="nextMonth">&#10095;</button>
+                  </div>
+
+                  <div class="weekdays">
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                  </div>
+
+                  <div class="days-grid" id="daysGrid"></div>
+
+                  <div id="input-event" class="event-form">
+                      <h3>Schedule a New Activity</h3>
+                       <div class="form-row">
+                         <input type="text" class="form-input" id="event-title" placeholder="Acitivty Name*" required>
+                         <input type="number" class="form-input" id="hours-study" placeholder="Hours*" min="0.5" max="12" step="0.5" required>
+                         <input type="date" class="form-input" id="event-date" required>
+                       </div>
+
+                       <div class="form-row">
+                         <input type="time" class="form-input" id="event-time" required>
+                         <select id="subject-select" class="form-input" required>
+                           <option value="" disabled selected>Activity Type</option>
+                           <option value="1">Flexible</option>
+                           <option value="2">Food</option>
+                           <option value="3">Explore</option>
+                           <option value="4">High Energy</option>
+                           <option value="5">Low Energy</option>
+                           <option value="custom-trigger">+ Add your own...</option>
+                         </select>
+                       </div>
+
+                       <div class="form-row">
+                         <select id="recurrence-select" class="form-input">
+                           <option value="none" selected>No repeat</option>
+                           <option value="daily">Daily</option>
+                         </select>
+                       </div>
+
+                       <div class="form-row">
+                         <input type="text" class="form-input" id="your-score" placeholder="Activity Description">
+                        
+                       </div>
+                       <div class="form-row">
+                            <input type="file" id="file-input" class="form-input" accept="image/*">
+                        </div>
+                        <div id="image-preview" class="image-preview hidden" aria-live="polite"></div>
+
+                                            <div class="event-form-actions">
+                                                <button id="cal-btn" class="cal-btn">Add to Your Itinerary</button>
+                                                <button id="cancel-edit-event" class="cancel-edit-event hidden" type="button">Cancel Edit</button>
+                                            </div>
+                        
+                  </div>
+              </div>
+              <div id="event-panel" class="event-panel hidden">
+                  <button id="close-panel">✕</button>
+                   <h3 id="selected-date">Select a date</h3>
+                   <div id="event-list">
+                   <p>Click a date to view its activities.</p>
+                  </div>
+              </div>
+            </div>
+            </div>
+        </section>
+    <!--itinerary page-->
+    <section id="itinerary" class="page hidden">
+
+        <h1 id="itineraryHeading">Your Itinerary</h1>
+            <p>Click to view activity details.</p>
+        <div class="timeblock-container">
+
+         <div class="timeblock-header">
+
+                <button id="prevWeek">&#10094;</button>
+
+                <h2 id="weekRange"></h2>
+
+                <button id="nextWeek">&#10095;</button>
+
+         </div>
+
+          <div class="timeblock-calendar">
+
+             <div class="time-column-header"></div>
+
+             <div class="day-header" id="day-header-0">Sun</div>
+             <div class="day-header" id="day-header-1">Mon</div>
+             <div class="day-header" id="day-header-2">Tue</div>
+             <div class="day-header" id="day-header-3">Wed</div>
+             <div class="day-header" id="day-header-4">Thu</div>
+             <div class="day-header" id="day-header-5">Fri</div>
+             <div class="day-header" id="day-header-6">Sat</div>
+
+               <div class="timeblock-body" id="timeblock-body">
+
+                 <div class="time-labels" id="time-labels"></div>
+
+                 <div class="week-columns" id="week-columns">
+
+                       <div class="week-column" data-day="0"></div>
+                       <div class="week-column" data-day="1"></div>
+                       <div class="week-column" data-day="2"></div>
+                       <div class="week-column" data-day="3"></div>
+                       <div class="week-column" data-day="4"></div>
+                       <div class="week-column" data-day="5"></div>
+                       <div class="week-column" data-day="6"></div>
+
+                 </div>
+
+               </div>
+
+            </div>
+
+     </div>
+
+     <div id="calendar-event-panel" class="calendar-event-panel hidden">
+         <button id="close-calendar-panel">✕</button>
+         <div id="calendar-event-details"></div>
+     </div>
+
+     <div id="calendar-event-tooltip" class="calendar-event-tooltip hidden"></div>
+
+    </section>
+    
+
+    <!--settings page-->
+       <section id="settings" class="page hidden">
+            <h1>Settings</h1>
+            <div class="settings-container">
+                <div class="setting-item">
+                    <label for="toggleDark">Dark Mode</label>
+                    <input type="checkbox" id="toggleDark">
+                </div>
+                <div class="setting-item">
+                    <label for="toggleFont">Large Font</label>
+                    <input type="range" id="toggleFont" min="50" max="300" value="100">
+                </div>
+                <div class="subject-colour-settings" id="subject-colour-settings"></div>
+                <div class="align">
+                <div>
+                    <button class="print-btn" data-target="printCal">Download Your Vacation Itinerary</button>
+                </div>
+                <div class="setting-item">
+                    <button class="clearall-btn" data-target="reset">Reset All Data</button>
+                </div> 
+            </div>
+            </div>
+            
+        </section>
+
+    </main>
+
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+            <script src="vacationstar.js"></script>
+   </body>
+</html>
+
+
+
